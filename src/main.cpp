@@ -1,6 +1,7 @@
 #include "configs.hpp"
 #include "wifi.hpp"
 #include "handles.hpp"
+#include "ota.hpp"
 
 WebServer server(80);
 
@@ -17,7 +18,7 @@ void setup() {
   digitalWrite(LED_PIN, LOW);
 
   connect_wifi();
-
+  setupOTA();
   server.on("/", handleRoot);
   server.on("/on", handleOn);
   server.on("/off", handleOff);
@@ -27,4 +28,5 @@ void setup() {
 
 void loop() {
   server.handleClient();
+  ArduinoOTA.handle();
 }
